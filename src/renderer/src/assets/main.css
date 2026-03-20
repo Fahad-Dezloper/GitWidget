@@ -319,6 +319,35 @@ code {
   opacity: 0.8; 
 }
 
+.barr-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.language-tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #222;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  pointer-events: none;
+  margin-bottom: 4px;
+  z-index: 100;
+}
+
+.barr-wrapper:hover .language-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
 ::-webkit-scrollbar {
   display: none;
 }
