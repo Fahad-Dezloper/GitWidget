@@ -192,14 +192,19 @@ function GitHubStatsWidget({
               const percentage = ((count / totalLangCount) * 100).toFixed(1)
               // const width = Math.max(40, Math.min(80, (parseFloat(percentage) / 100) * 200))
               return (
-            <button
+            <div
             key={item}
+            className="barr-wrapper"
+            style={{position: 'relative', display: 'inline-block'}}
+          >
+            <button
             onClick={onLogout}
             className="barr"
-            style={{backgroundColor: getLangColor(item),}}
-            title={`${item}: ${percentage}%`}
+            style={{backgroundColor: getLangColor(item)}}
           >
               </button>
+            <span className="language-tooltip">{item}: {percentage}%</span>
+            </div>
           )})}
           </div>
           <button
