@@ -275,6 +275,7 @@ code {
   width: 100%;
   justify-content: space-between;
   align-items: center;
+  position: relative;
 }
 
 .logout-button {
@@ -317,6 +318,39 @@ code {
 
 .barr:hover {
   opacity: 0.8; 
+}
+
+.barr:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  opacity: 0.9;
+}
+
+.language-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  z-index: 10;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #0d1117;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.language-tooltip::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #0d1117;
 }
 
 ::-webkit-scrollbar {

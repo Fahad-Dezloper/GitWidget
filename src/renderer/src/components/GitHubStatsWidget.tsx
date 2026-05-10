@@ -25,6 +25,11 @@ interface CachedData {
   languages: { [lang: string]: number }
 }
 
+interface HoveredLanguage {
+  name: string
+  percentage: string
+}
+
 // Helper to get color for a language
 function getLangColor(lang: string): string {
   // @ts-ignore: colorsData is a JSON object with dynamic keys for language colors
@@ -36,7 +41,7 @@ function GitHubStatsWidget({
   // @ts-ignore: onLogout is a function
   onLogout
 }: {
-  token: string,
+  token: string
   onLogout: () => void
 }): JSX.Element {
   const [loading, setLoading] = useState(true)
@@ -45,6 +50,7 @@ function GitHubStatsWidget({
   const [error, setError] = useState<string | null>(null)
   const [duration] = useState<number>(3)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [hoveredLanguage, setHoveredLanguage] = useState<HoveredLanguage | null>(null)
   const menuRef = useRef<HTMLDivElement>(null)
 
   // Close menu on outside click
@@ -183,24 +189,34 @@ function GitHubStatsWidget({
   // const widgetWidth = 16 * weekCount + 32
 
   return (
-    <div className={'hover-container github-widget-container'} >
+    <div className={'hover-container github-widget-container'}>
       {filteredWeeks && <ContributionGrid weeks={filteredWeeks} />}
       {topLanguages.length > 0 && (
         <div className="language-bar-container">
-          <div style={{display: 'flex', gap: '10px', alignItems: 'center'}}>
+          {hoveredLanguage && (
+            <div className="language-tooltip" role="tooltip">
+              {hoveredLanguage.name}: {hoveredLanguage.percentage}%
+            </div>
+          )}
+          <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
             {topLanguages.map(([item, count]) => {
               const percentage = ((count / totalLangCount) * 100).toFixed(1)
               // const width = Math.max(40, Math.min(80, (parseFloat(percentage) / 100) * 200))
               return (
-            <button
-            key={item}
-            onClick={onLogout}
-            className="barr"
-            style={{backgroundColor: getLangColor(item),}}
-            title={`${item}: ${percentage}%`}
-          >
-              </button>
-          )})}
+                <div
+                  key={item}
+                  className="barr"
+                  style={{ backgroundColor: getLangColor(item) }}
+                  title={`${item}: ${percentage}%`}
+                  aria-label={`${item}: ${percentage}%`}
+                  tabIndex={0}
+                  onMouseEnter={() => setHoveredLanguage({ name: item, percentage })}
+                  onMouseLeave={() => setHoveredLanguage(null)}
+                  onFocus={() => setHoveredLanguage({ name: item, percentage })}
+                  onBlur={() => setHoveredLanguage(null)}
+                ></div>
+              )
+            })}
           </div>
           <button
             onClick={onLogout}
