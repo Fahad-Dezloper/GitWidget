@@ -5,7 +5,7 @@
   height: 100%;
   border-radius: 14px;
   background: #000;
-  box-shadow: 0 4px 32px rgba(0,0,0,0.25);
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.25);
   overflow: hidden;
   padding: 0;
   margin: 0;
@@ -219,8 +219,6 @@ code {
   }
 }
 
-
-
 #grid {
   display: grid;
   grid-template-columns: repeat(18, 12px);
@@ -245,29 +243,31 @@ code {
   -webkit-app-region: no-drag;
 }
 
-.box[data-level="0"] {
+.box[data-level='0'] {
   background-color: #161b22 !important;
 }
 
-.box[data-level="1"] {
+.box[data-level='1'] {
   background-color: #0e4429 !important;
 }
 
-.box[data-level="2"] {
+.box[data-level='2'] {
   background-color: #006d32 !important;
 }
 
-.box[data-level="3"] {
+.box[data-level='3'] {
   background-color: #26a641 !important;
 }
 
-.box[data-level="4"] {
+.box[data-level='4'] {
   background-color: #39d353 !important;
 }
 
 .language-bar-cont {
   display: flex;
   align-items: center;
+  position: relative;
+  -webkit-app-region: no-drag;
 }
 
 .language-bar-container {
@@ -317,6 +317,52 @@ code {
   opacity: 0.8;
 }
 
+.language-bar:focus-visible {
+  outline: 2px solid #58a6ff;
+  outline-offset: 3px;
+}
+
+.language-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 10;
+  padding: 5px 8px;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  background: #0d1117;
+  box-shadow: 0 8px 20px rgba(1, 4, 9, 0.45);
+  color: #f0f6fc;
+  font-size: 11px;
+  line-height: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(4px);
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease;
+  white-space: nowrap;
+}
+
+.language-tooltip::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 1px solid #30363d;
+  border-bottom: 1px solid #30363d;
+  background: #0d1117;
+  content: '';
+  transform: translate(-50%, -4px) rotate(45deg);
+}
+
+.language-bar-cont:hover .language-tooltip,
+.language-bar-cont:focus-within .language-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
 ::-webkit-scrollbar {
   display: none;
 }
@@ -328,8 +374,6 @@ code {
   min-height: 150px;
   min-width: 300px;
 }
-
-
 
 .signin-btn {
   width: 100%;
@@ -344,7 +388,6 @@ code {
   cursor: pointer;
   -webkit-app-region: no-drag;
 }
-
 
 .signin-btn:hover {
   background-color: #161b22;
@@ -363,7 +406,7 @@ code {
   gap: 7px;
   max-width: 100%;
   min-width: 200px;
-  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   box-sizing: border-box;
   background: transparent;
 }
@@ -390,18 +433,24 @@ code {
   background: #222;
   border: 1px solid #444;
   border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   z-index: 100;
   min-width: 120px;
   padding: 8px;
   display: flex;
   flex-direction: column;
   gap: 4px;
-  animation: fadeInMenu 0.18s cubic-bezier(0.4,0,0.2,1);
+  animation: fadeInMenu 0.18s cubic-bezier(0.4, 0, 0.2, 1);
 }
 @keyframes fadeInMenu {
-  from { opacity: 0; transform: translateY(-10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .settings-menu-tabs {
@@ -419,7 +468,9 @@ code {
   cursor: pointer;
   font-weight: normal;
   text-align: left;
-  transition: background 0.2s, color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s;
 }
 .settings-menu-tab:hover {
   background: #333;
@@ -444,7 +495,9 @@ code {
   cursor: pointer;
   font-weight: normal;
   text-align: left;
-  transition: background 0.2s, color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s;
 }
 .settings-menu-logout:hover {
   background: #333;
@@ -462,7 +515,7 @@ code {
   padding: 8px 12px;
   border-radius: 8px;
   border: 1px solid #444;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   z-index: 1000;
   max-width: 200px;
   text-align: center;
@@ -530,7 +583,7 @@ code {
 .progress-bar {
   width: 100%;
   height: 4px;
-  background: rgba(255,255,255,0.2);
+  background: rgba(255, 255, 255, 0.2);
   border-radius: 2px;
   overflow: hidden;
   margin-top: 8px;
@@ -554,7 +607,7 @@ code {
   padding: 8px 12px;
   border-radius: 8px;
   border: 1px solid #20c997;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   z-index: 1000;
   max-width: 200px;
   text-align: center;
@@ -575,8 +628,13 @@ code {
 }
 
 @keyframes logoutArrowMove {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(-3px); }
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-3px);
+  }
 }
 
 /* Settings gear animations */
@@ -585,6 +643,10 @@ code {
 }
 
 @keyframes settingsRotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(180deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(180deg);
+  }
 }

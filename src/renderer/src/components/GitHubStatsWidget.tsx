@@ -36,7 +36,7 @@ function GitHubStatsWidget({
   // @ts-ignore: onLogout is a function
   onLogout
 }: {
-  token: string,
+  token: string
   onLogout: () => void
 }): JSX.Element {
   const [loading, setLoading] = useState(true)
@@ -183,7 +183,7 @@ function GitHubStatsWidget({
   // const widgetWidth = 16 * weekCount + 32
 
   return (
-    <div className={'hover-container github-widget-container'} >
+    <div className={'hover-container github-widget-container'}>
       {filteredWeeks && <ContributionGrid weeks={filteredWeeks} />}
       {topLanguages.length > 0 && (
         <div className="language-bar-container">
@@ -191,6 +191,7 @@ function GitHubStatsWidget({
             {/* @ts-ignore: i know motherfucker */}
             {topLanguages.map(([lang, count]) => {
               const percentage = ((count / totalLangCount) * 100).toFixed(1)
+              const tooltip = `${lang}: ${percentage}%`
               // Calculate width based on percentage, with min/max constraints
               const width = Math.max(40, Math.min(80, (parseFloat(percentage) / 100) * 200))
               return (
@@ -201,8 +202,13 @@ function GitHubStatsWidget({
                       backgroundColor: getLangColor(lang),
                       width: `${width}px`
                     }}
-                    title={`${lang}: ${percentage}%`}
-                  ></div>
+                    title={tooltip}
+                    aria-label={tooltip}
+                    tabIndex={0}
+                  />
+                  <span className="language-tooltip" role="tooltip">
+                    {tooltip}
+                  </span>
                 </div>
               )
             })}
