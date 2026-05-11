@@ -164,6 +164,10 @@ function GitHubStatsWidget({
     ? Object.entries(languages)
         .sort((a, b) => b[1] - a[1])
         .slice(0, 4)
+        .map(([name, count]) => ({
+          name,
+          percentage: totalLangCount ? (count / totalLangCount) * 100 : 0
+        }))
     : []
 
   // Filter contribWeeks by selected duration
@@ -187,20 +191,23 @@ function GitHubStatsWidget({
       {filteredWeeks && <ContributionGrid weeks={filteredWeeks} />}
       {topLanguages.length > 0 && (
         <div className="language-bar-container">
-          <div style={{display: 'flex', gap: '10px', alignItems: 'center'}}>
-            {topLanguages.map(([item, count]) => {
-              const percentage = ((count / totalLangCount) * 100).toFixed(1)
-              // const width = Math.max(40, Math.min(80, (parseFloat(percentage) / 100) * 200))
-              return (
-            <button
-            key={item}
-            onClick={onLogout}
-            className="barr"
-            style={{backgroundColor: getLangColor(item),}}
-            title={`${item}: ${percentage}%`}
-          >
-              </button>
-          )})}
+          <div className="language-bars" aria-label="Top languages">
+            {topLanguages.map(({ name, percentage }) => (
+              <div
+                key={name}
+                className="language-bar-segment"
+                style={{
+                  backgroundColor: getLangColor(name),
+                  flexGrow: Math.max(percentage, 6)
+                }}
+                title={`${name}: ${percentage.toFixed(1)}%`}
+                tabIndex={0}
+              >
+                <span className="language-tooltip">
+                  {name}: {percentage.toFixed(1)}%
+                </span>
+              </div>
+            ))}
           </div>
           <button
             onClick={onLogout}

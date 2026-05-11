@@ -275,6 +275,7 @@ code {
   width: 100%;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
 }
 
 .logout-button {
@@ -297,26 +298,70 @@ code {
   background-color: transparent; 
 }
 
-.barr{
-  background: none;
-  color: #fff;
-  border: none;
-  cursor: pointer;
-  padding: 4px;
-  width: 13vw;
-  background-color: yellow;
-  height: 12px;
-  border-radius: 9999px;
+.language-bars {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 0.2s ease;
-  margin-left: 2px;
+  align-items: stretch;
+  gap: 3px;
+  width: 100%;
+  min-width: 0;
+  height: 12px;
   -webkit-app-region: no-drag;
 }
 
-.barr:hover {
-  opacity: 0.8; 
+.language-bar-segment {
+  position: relative;
+  min-width: 18px;
+  height: 12px;
+  border-radius: 9999px;
+  cursor: default;
+  outline: none;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.language-bar-segment:hover,
+.language-bar-segment:focus-visible {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.18);
+}
+
+.language-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%) translateY(4px);
+  z-index: 10;
+  pointer-events: none;
+  white-space: nowrap;
+  border-radius: 6px;
+  background: #f6f8fa;
+  color: #161b22;
+  padding: 4px 7px;
+  font-size: 11px;
+  line-height: 1;
+  opacity: 0;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.language-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #f6f8fa;
+}
+
+.language-bar-segment:hover .language-tooltip,
+.language-bar-segment:focus-visible .language-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 ::-webkit-scrollbar {
