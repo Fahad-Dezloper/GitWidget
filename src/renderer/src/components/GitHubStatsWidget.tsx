@@ -36,7 +36,7 @@ function GitHubStatsWidget({
   // @ts-ignore: onLogout is a function
   onLogout
 }: {
-  token: string,
+  token: string
   onLogout: () => void
 }): JSX.Element {
   const [loading, setLoading] = useState(true)
@@ -183,24 +183,28 @@ function GitHubStatsWidget({
   // const widgetWidth = 16 * weekCount + 32
 
   return (
-    <div className={'hover-container github-widget-container'} >
+    <div className={'hover-container github-widget-container'}>
       {filteredWeeks && <ContributionGrid weeks={filteredWeeks} />}
       {topLanguages.length > 0 && (
         <div className="language-bar-container">
-          <div style={{display: 'flex', gap: '10px', alignItems: 'center'}}>
+          <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
             {topLanguages.map(([item, count]) => {
               const percentage = ((count / totalLangCount) * 100).toFixed(1)
               // const width = Math.max(40, Math.min(80, (parseFloat(percentage) / 100) * 200))
               return (
-            <button
-            key={item}
-            onClick={onLogout}
-            className="barr"
-            style={{backgroundColor: getLangColor(item),}}
-            title={`${item}: ${percentage}%`}
-          >
-              </button>
-          )})}
+                <div
+                  key={item}
+                  className="barr"
+                  style={{ backgroundColor: getLangColor(item) }}
+                  tabIndex={0}
+                  aria-label={`${item}: ${percentage}%`}
+                >
+                  <span className="language-tooltip">
+                    {item}: {percentage}%
+                  </span>
+                </div>
+              )
+            })}
           </div>
           <button
             onClick={onLogout}

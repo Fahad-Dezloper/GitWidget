@@ -298,6 +298,7 @@ code {
 }
 
 .barr{
+  position: relative;
   background: none;
   color: #fff;
   border: none;
@@ -317,6 +318,46 @@ code {
 
 .barr:hover {
   opacity: 0.8; 
+}
+
+.barr:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.language-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  z-index: 10;
+  min-width: max-content;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #161b22;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.2;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  white-space: nowrap;
+}
+
+.language-tooltip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  border: 5px solid transparent;
+  border-top-color: #161b22;
+  transform: translateX(-50%);
+}
+
+.barr:hover .language-tooltip,
+.barr:focus-visible .language-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 ::-webkit-scrollbar {
